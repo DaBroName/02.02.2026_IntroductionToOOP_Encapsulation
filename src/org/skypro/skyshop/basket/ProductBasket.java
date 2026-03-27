@@ -1,18 +1,18 @@
 package org.skypro.skyshop.basket;
 
-import org.skypro.skyshop.product.Product;
+import org.skypro.skyshop.product.SimpleProduct;
 
 public class ProductBasket {
-     /*
-    Класс содержит в себе одну корзину с продуктами, которые купил один пользователь
-     */
+    /*
+   Класс содержит в себе одну корзину с продуктами, которые купил один пользователь
+    */
     // Массив для хранения товаров
-    private final Product[] products = new Product[5];
+    private final SimpleProduct[] products = new SimpleProduct[5];
     // счетчик для заполнения корзины
     private int count = 0;
 
     // Добавление продукта в корзину. Метод принимает объект типа Product и сохр.в массив
-    public void addProductToBasket(Product product) {
+    public void addProductToBasket(SimpleProduct product) {
         if (count < products.length) {
             products[count] = product;
             count++;

@@ -1,7 +1,7 @@
 package org.skypro.skyshop;
 
 import org.skypro.skyshop.basket.ProductBasket;
-import org.skypro.skyshop.product.Product;
+import org.skypro.skyshop.product.SimpleProduct;
 
 public class App {
     public static void main(String[] args) {
@@ -9,13 +9,13 @@ public class App {
         ProductBasket basket = new ProductBasket();
 
         // 1. Добавление продукта в корзину
-        Product coffee = new Product("Кофе", 990);
-        Product tea = new Product("Чай", 470);
-        Product bread = new Product("Хлеб", 100);
-        Product water = new Product("Вода", 170);
-        Product milk = new Product("Молоко", 430);
-        Product beer = new Product("Пиво", 320);
-        Product cucumbers = new Product("Огурцы", 220);
+        SimpleProduct coffee = new SimpleProduct("Кофе", 990);
+        SimpleProduct tea = new SimpleProduct("Чай", 470);
+        SimpleProduct bread = new SimpleProduct("Хлеб", 100);
+        SimpleProduct water = new SimpleProduct("Вода", 170);
+        SimpleProduct milk = new SimpleProduct("Молоко", 430);
+        SimpleProduct beer = new SimpleProduct("Пиво", 320);
+        SimpleProduct cucumbers = new SimpleProduct("Огурцы", 220);
 
         // 2. Добавление продукта в заполненную корзину, в которой нет свободного места
         basket.addProductToBasket(water);
@@ -36,7 +36,7 @@ public class App {
         // 5. Поиск товара, который есть в корзине
         System.out.println("Поиск воды в корзине");
         String searchIsFoundProduct = "Вода";
-        boolean isFound =  basket.containsProduct(searchIsFoundProduct);
+        boolean isFound = basket.containsProduct(searchIsFoundProduct);
         if (isFound) {
             System.out.println("Данный товар в корзине");
         } else {
@@ -46,7 +46,7 @@ public class App {
         // 6. Поиск товара, которого нет в корзине
         System.out.println("Поиск огурцов в корзине");
         String searchIsNoFoundProduct = "Огурцы";
-        boolean isNoFound =  basket.containsProduct(searchIsNoFoundProduct);
+        boolean isNoFound = basket.containsProduct(searchIsNoFoundProduct);
         if (isNoFound) {
             System.out.println("Данного товара нет в корзине");
         } else {
