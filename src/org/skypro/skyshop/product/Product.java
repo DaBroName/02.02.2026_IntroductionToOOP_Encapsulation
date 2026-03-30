@@ -11,6 +11,7 @@ public abstract class Product {
         return productName;
     }
 
-
-    public abstract int getProductPrice();
+    // каждый наследник реализует методы:
+    public abstract int getPrice();
+    public abstract boolean isSpecial();
 }

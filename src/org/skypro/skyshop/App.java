@@ -1,6 +1,9 @@
 package org.skypro.skyshop;
 
 import org.skypro.skyshop.basket.ProductBasket;
+import org.skypro.skyshop.product.DiscountedProduct;
+import org.skypro.skyshop.product.FixPriceProduct;
+import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
 
 public class App {
@@ -9,13 +12,13 @@ public class App {
         ProductBasket basket = new ProductBasket();
 
         // 1. Добавление продукта в корзину
-        SimpleProduct coffee = new SimpleProduct("Кофе", 990);
-        SimpleProduct tea = new SimpleProduct("Чай", 470);
-        SimpleProduct bread = new SimpleProduct("Хлеб", 100);
-        SimpleProduct water = new SimpleProduct("Вода", 170);
-        SimpleProduct milk = new SimpleProduct("Молоко", 430);
-        SimpleProduct beer = new SimpleProduct("Пиво", 320);
-        SimpleProduct cucumbers = new SimpleProduct("Огурцы", 220);
+        Product coffee = new SimpleProduct("Кофе", 990); // Обычный товар
+        Product tea = new SimpleProduct("Чай", 470); // Обычный товар
+        Product bread = new SimpleProduct("Хлеб", 100); // Обычный товар
+        Product water = new DiscountedProduct("Вода", 170, 15); // Товар со скидкой
+        Product beer = new DiscountedProduct("Пиво", 320, 10); // Товар со скидкой
+        Product milk = new FixPriceProduct("Молоко"); // Товар с фиксированной ценой. 500
+        // Product cucumbers = new SimpleProduct("Огурцы", 220);
 
         // 2. Добавление продукта в заполненную корзину, в которой нет свободного места
         basket.addProductToBasket(water);
@@ -48,7 +51,7 @@ public class App {
         String searchIsNoFoundProduct = "Огурцы";
         boolean isNoFound = basket.containsProduct(searchIsNoFoundProduct);
         if (isNoFound) {
-            System.out.println("Данного товара нет в корзине");
+            System.out.println("Товар найден");
         } else {
             System.out.println("Данного товар в корзине есть");
         }

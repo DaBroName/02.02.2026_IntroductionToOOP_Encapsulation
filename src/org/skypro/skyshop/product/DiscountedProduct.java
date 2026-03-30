@@ -1,0 +1,28 @@
+package org.skypro.skyshop.product;
+
+public class DiscountedProduct extends Product {
+    private final int basePrice; // базовая цена
+    private final int discount; // процент скидки от 0 до 100
+
+    public DiscountedProduct(String productName, int basePrice, int discount) {
+        super(productName);
+        this.basePrice = basePrice;
+        this.discount = discount;
+    }
+
+    @Override
+    public int getPrice() {
+        // итоговая цена = базовая цена - процент скидки
+        return basePrice * (100 - discount) / 100;
+    }
+
+    @Override
+    public boolean isSpecial() {
+        return true; // относится к данному классу
+    }
+
+    @Override
+    public String toString() {
+    return getProductName() + " со скидкой: " + getPrice() + " (скидка " + discount + "%)";
+    }
+}
