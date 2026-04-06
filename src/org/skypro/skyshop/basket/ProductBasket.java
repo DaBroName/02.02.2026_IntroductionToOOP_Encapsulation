@@ -1,18 +1,18 @@
 package org.skypro.skyshop.basket;
 
-import org.skypro.skyshop.product.SimpleProduct;
+import org.skypro.skyshop.product.Product;
 
 public class ProductBasket {
     /*
    Класс содержит в себе одну корзину с продуктами, которые купил один пользователь
     */
     // Массив для хранения товаров
-    private final SimpleProduct[] products = new SimpleProduct[5];
+    private final Product[] products = new Product[5];
     // счетчик для заполнения корзины
     private int count = 0;
 
     // Добавление продукта в корзину. Метод принимает объект типа Product и сохр.в массив
-    public void addProductToBasket(SimpleProduct product) {
+    public void addProductToBasket(Product product) {
         if (count < products.length) {
             products[count] = product;
             count++;
@@ -25,7 +25,7 @@ public class ProductBasket {
     public int getTotalCost() {
         int total = 0;
         for (int i = 0; i < count; i++) {
-            total += products[i].getProductPrice();
+            total += products[i].getPrice();
         }
         return total;
     }
@@ -33,13 +33,20 @@ public class ProductBasket {
     // Метод, который печатает содержимое корзины
     public void printBasket() {
         if (count == 0) {
-            System.out.println("в корзине пусто");
+            System.out.println("корзина пустая");
             return;
         }
+
+        int specialCount = 0;
         for (int i = 0; i < count; i++) {
-            System.out.println(products[i].getProductName() + ": " + products[i].getProductPrice());
+            System.out.println(products[i].toString());
+            if (products[i].isSpecial()) {
+                specialCount++;
+            }
         }
-        System.out.println("Итого: " + getTotalCost());
+
+        System.out.println("Итого: " + getTotalCost()); // Используем готовый метод
+        System.out.println("Специальных товаров: " + specialCount);
     }
 
     // Метод, проверяющий продукт в корзине по имени
