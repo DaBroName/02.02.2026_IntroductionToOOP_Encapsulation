@@ -1,6 +1,9 @@
 package org.skypro.skyshop;
 
 import org.skypro.skyshop.basket.ProductBasket;
+import org.skypro.skyshop.info.Article;
+import org.skypro.skyshop.info.SearchEngine;
+import org.skypro.skyshop.info.Searchable;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.product.Product;
@@ -53,7 +56,7 @@ public class App {
         if (isNoFound) {
             System.out.println("Товар найден");
         } else {
-            System.out.println("Данного товар в корзине есть");
+            System.out.println("Данного товар в корзине нет");
         }
 
         // 7. Очистка корзины
@@ -76,6 +79,32 @@ public class App {
             System.out.println("Такого товара нет в корзине");
         } else {
             System.out.println("Такой товар в корзине");
+        }
+
+        // Создаем поисковой движок на 5 элементов
+        SearchEngine searchEngine = new SearchEngine(5);
+
+        // Создаем статьи
+        Article fruitInfo = new Article("О фруктах", "Яблоко и банан очень полезны.");
+        Article dairyInfo = new Article("О молоке", "Иногда пучит");
+
+        // Добавляем в движок поиска
+        searchEngine.add(coffee);
+        searchEngine.add(tea);
+        searchEngine.add(bread);
+        searchEngine.add(water);
+        searchEngine.add(beer);
+        searchEngine.add(milk);
+        searchEngine.add(fruitInfo);
+        searchEngine.add(dairyInfo);
+
+        Searchable[] results = searchEngine.search("Чай");
+
+        // Вывод результатов
+        for (Searchable result : results) {
+            if (result != null) {
+                System.out.println(result.getSearchTerm() + " [" + result.getTypeContent() + "]");
+            }
         }
     }
 }
