@@ -6,6 +6,10 @@ public class SimpleProduct extends Product {
     public SimpleProduct(String productName, int productPrice) {
         // передаем данные в конструктор родителя
         super(productName);
+
+        if (productPrice <= 0) {
+            throw new IllegalArgumentException("Цена продукта должна быть больше 0");
+        }
         this.productPrice = productPrice;
     }
 
