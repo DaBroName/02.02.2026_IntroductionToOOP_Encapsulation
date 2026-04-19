@@ -2,6 +2,7 @@ package org.skypro.skyshop;
 
 import org.skypro.skyshop.basket.ProductBasket;
 import org.skypro.skyshop.info.Article;
+import org.skypro.skyshop.info.BestResultNotFound;
 import org.skypro.skyshop.info.SearchEngine;
 import org.skypro.skyshop.info.Searchable;
 import org.skypro.skyshop.product.DiscountedProduct;
@@ -11,6 +12,32 @@ import org.skypro.skyshop.product.SimpleProduct;
 
 public class App {
     public static void main(String[] args) {
+
+        System.out.println("Тестирование проверки данных");
+
+        // Проверка на пустое имя в классе Product
+        try {
+            Product errorName = new SimpleProduct("   ", 100);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка, Имя: " + e.getMessage());
+        }
+
+        // 2. Проверка на отрицательную цену в классе SimpleProduct
+        try {
+            Product errorPrice = new SimpleProduct("Телефон", -500);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка, Цена: " + e.getMessage());
+        }
+
+        // 3. Проверка на некорректную скидку в классе DiscountedProduct
+        try {
+            Product errorDiscount = new DiscountedProduct("Кофе", 990, 150);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка (скидка): " + e.getMessage());
+        }
+
+        System.out.println("Конец тестирования");
+
         // Создаем корзину
         ProductBasket basket = new ProductBasket();
 
@@ -105,6 +132,25 @@ public class App {
             if (result != null) {
                 System.out.println(result.getSearchTerm() + " [" + result.getTypeContent() + "]");
             }
+        }
+
+        System.out.println("Демонстрация поиска");
+        // если объект существует
+        try {
+            Searchable bestMatch = searchEngine.findBestMatch("Чай");
+            System.out.println("Лучшее совпадение для 'Чай':");
+            System.out.println(bestMatch.getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println(e.getMessage());
+        }
+
+        // если объекта не существует
+        try {
+            System.out.println("\nПоиск несуществующего товара 'Смартфон':");
+            Searchable noMatch = searchEngine.findBestMatch("Смартфон");
+            System.out.println(noMatch.getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println("Ошибка: " + e.getMessage());
         }
     }
 }

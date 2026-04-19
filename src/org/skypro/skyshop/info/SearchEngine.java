@@ -2,7 +2,7 @@ package org.skypro.skyshop.info;
 
 public class SearchEngine {
 
-    private Searchable[] searchables = new Searchable[0]; // массив всех элементов, по которым можно искать
+    private Searchable[] searchables; // массив всех элементов, по которым можно искать
     private int currentSize = 0; // добавляем элементы по порядку
 
 
@@ -39,5 +39,37 @@ public class SearchEngine {
         } else {
             System.out.println("Массив поиска заполнен.");
         }
+    }
+
+    public Searchable findBestMatch(String search) throws BestResultNotFound {
+        if (search == null || search.isBlank()) {
+            throw new BestResultNotFound(search);
+        }
+
+        Searchable bestMatch = null;
+        int maxCount = 0;
+
+        for (int i = 0; i < currentSize; i++) {
+            String str = searchables[i].getSearchTerm();
+            int count = 0;
+            int index = 0;
+
+            // алгоритм подсчета
+            int indexFound = str.indexOf(search, index);
+            while (indexFound != -1) {
+                count++;
+                index = indexFound + search.length();
+                indexFound = str.indexOf(search, index);
+            }
+
+            if (count > maxCount) {
+                maxCount = count;
+                bestMatch = searchables[i];
+            }
+        }
+        if (bestMatch == null) {
+            throw new BestResultNotFound(search);
+        }
+        return bestMatch;
     }
 }
