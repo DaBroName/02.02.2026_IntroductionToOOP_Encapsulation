@@ -10,6 +10,8 @@ import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
 
+import java.util.List;
+
 public class App {
     public static void main(String[] args) {
 
@@ -125,8 +127,22 @@ public class App {
         searchEngine.add(fruitInfo);
         searchEngine.add(dairyInfo);
 
+
+        /*
+        // результат сохраняем в массив
         Searchable[] results = searchEngine.search("Чай");
 
+        // сохранение результата в список
+        List<Searchable> results = searchEngine.search("Чай");
+        for (Searchable result : results) {
+            System.out.println(result.getStringRepresentation());
+        }
+         */
+        // 1. Выполняем поиск (теперь возвращается List вместо массива)
+        System.out.println("Результаты поиска для запроса Чай ");
+        List<Searchable> results = searchEngine.search("Чай");
+
+        /*
         // Вывод результатов
         for (Searchable result : results) {
             if (result != null) {
@@ -134,11 +150,35 @@ public class App {
             }
         }
 
+         */
+        // 2. Печать результатов
+        if (results.isEmpty()) {
+            System.out.println("Ничего не найдено");
+        } else {
+            for (Searchable result : results) {
+                System.out.println(result.getSearchTerm() + " [" + result.getTypeContent() + "]");
+            }
+        }
+
+        /*
         System.out.println("Демонстрация поиска");
         // если объект существует
         try {
             Searchable bestMatch = searchEngine.findBestMatch("Чай");
             System.out.println("Лучшее совпадение для 'Чай':");
+            System.out.println(bestMatch.getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println(e.getMessage());
+        }
+
+         */
+        // 3. Демонстрация поиска лучшего совпадения
+        System.out.println("\nДемонстрация поиска лучшего совпадения:");
+
+        // Если объект существует
+        try {
+            Searchable bestMatch = searchEngine.findBestMatch("Чай");
+            System.out.println("Лучшее совпадение для Чай ");
             System.out.println(bestMatch.getStringRepresentation());
         } catch (BestResultNotFound e) {
             System.out.println(e.getMessage());
@@ -152,5 +192,40 @@ public class App {
         } catch (BestResultNotFound e) {
             System.out.println("Ошибка: " + e.getMessage());
         }
+
+        System.out.println("Тестирование удаления продукта");
+
+        // 1. Удалить существующий продукт из корзины (например, Чай)
+        System.out.println("Удаление чая:");
+        String productToRemove = "Чай";
+        System.out.println("Удаляем из корзины: " + productToRemove);
+        List<Product> removedList = basket.removedProductByName(productToRemove);
+
+        // 2. Вывести удаленные продукты на экран
+        if (!removedList.isEmpty()) {
+            System.out.println("Удаленные продукты:");
+            for (Product p : removedList) {
+                System.out.println(p);
+            }
+        }
+
+        // 3. Вывести содержимое корзины
+        System.out.println("\nСодержимое корзины после удаления:");
+        basket.printBasket();
+
+        // 4. Удалить несуществующий продукт (например, "Шоколад")
+        String missingProduct = "Шоколад";
+        System.out.println("\nУдаляем несуществующий продукт: " + missingProduct);
+        List<Product> removedEmptyList = basket.removedProductByName(missingProduct);
+
+        // 5. Проверить, что список удаленных продуктов пустой
+        if (removedEmptyList.isEmpty()) {
+            System.out.println("Список пуст");
+        }
+
+        // 6. Вывести содержимое корзины на экран
+        System.out.println("\nИтоговое содержимое корзины:");
+        basket.printBasket();
+
     }
 }
