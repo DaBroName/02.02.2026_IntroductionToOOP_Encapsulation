@@ -11,6 +11,7 @@ import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
 
 import java.util.List;
+import java.util.Map;
 
 public class App {
     public static void main(String[] args) {
@@ -127,51 +128,22 @@ public class App {
         searchEngine.add(fruitInfo);
         searchEngine.add(dairyInfo);
 
-
-        /*
-        // результат сохраняем в массив
-        Searchable[] results = searchEngine.search("Чай");
-
-        // сохранение результата в список
-        List<Searchable> results = searchEngine.search("Чай");
-        for (Searchable result : results) {
-            System.out.println(result.getStringRepresentation());
-        }
-         */
         // 1. Выполняем поиск (теперь возвращается List вместо массива)
         System.out.println("Результаты поиска для запроса Чай ");
-        List<Searchable> results = searchEngine.search("Чай");
-
-        /*
-        // Вывод результатов
-        for (Searchable result : results) {
-            if (result != null) {
-                System.out.println(result.getSearchTerm() + " [" + result.getTypeContent() + "]");
-            }
+        Map<String, Searchable> results = searchEngine.search("Чай");
+        for (Searchable item : results.values()) {
+            System.out.println(item.getStringRepresentation());
         }
 
-         */
         // 2. Печать результатов
         if (results.isEmpty()) {
             System.out.println("Ничего не найдено");
         } else {
-            for (Searchable result : results) {
+            for (Searchable result : results.values()) {
                 System.out.println(result.getSearchTerm() + " [" + result.getTypeContent() + "]");
             }
         }
 
-        /*
-        System.out.println("Демонстрация поиска");
-        // если объект существует
-        try {
-            Searchable bestMatch = searchEngine.findBestMatch("Чай");
-            System.out.println("Лучшее совпадение для 'Чай':");
-            System.out.println(bestMatch.getStringRepresentation());
-        } catch (BestResultNotFound e) {
-            System.out.println(e.getMessage());
-        }
-
-         */
         // 3. Демонстрация поиска лучшего совпадения
         System.out.println("\nДемонстрация поиска лучшего совпадения:");
 
@@ -226,6 +198,5 @@ public class App {
         // 6. Вывести содержимое корзины на экран
         System.out.println("\nИтоговое содержимое корзины:");
         basket.printBasket();
-
     }
 }
