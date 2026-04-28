@@ -1,13 +1,46 @@
 package org.skypro.skyshop;
 
 import org.skypro.skyshop.basket.ProductBasket;
+import org.skypro.skyshop.info.Article;
+import org.skypro.skyshop.info.BestResultNotFound;
+import org.skypro.skyshop.info.SearchEngine;
+import org.skypro.skyshop.info.Searchable;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
 
+import java.util.List;
+import java.util.Map;
+
 public class App {
     public static void main(String[] args) {
+
+        System.out.println("Тестирование проверки данных");
+
+        // Проверка на пустое имя в классе Product
+        try {
+            Product errorName = new SimpleProduct("   ", 100);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка, Имя: " + e.getMessage());
+        }
+
+        // 2. Проверка на отрицательную цену в классе SimpleProduct
+        try {
+            Product errorPrice = new SimpleProduct("Телефон", -500);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка, Цена: " + e.getMessage());
+        }
+
+        // 3. Проверка на некорректную скидку в классе DiscountedProduct
+        try {
+            Product errorDiscount = new DiscountedProduct("Кофе", 990, 150);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка (скидка): " + e.getMessage());
+        }
+
+        System.out.println("Конец тестирования");
+
         // Создаем корзину
         ProductBasket basket = new ProductBasket();
 
@@ -53,7 +86,7 @@ public class App {
         if (isNoFound) {
             System.out.println("Товар найден");
         } else {
-            System.out.println("Данного товар в корзине есть");
+            System.out.println("Данного товар в корзине нет");
         }
 
         // 7. Очистка корзины
@@ -77,5 +110,93 @@ public class App {
         } else {
             System.out.println("Такой товар в корзине");
         }
+
+        // Создаем поисковой движок на 5 элементов
+        SearchEngine searchEngine = new SearchEngine(5);
+
+        // Создаем статьи
+        Article fruitInfo = new Article("О фруктах", "Яблоко и банан очень полезны.");
+        Article dairyInfo = new Article("О молоке", "Иногда пучит");
+
+        // Добавляем в движок поиска
+        searchEngine.add(coffee);
+        searchEngine.add(tea);
+        searchEngine.add(bread);
+        searchEngine.add(water);
+        searchEngine.add(beer);
+        searchEngine.add(milk);
+        searchEngine.add(fruitInfo);
+        searchEngine.add(dairyInfo);
+
+        // 1. Выполняем поиск (теперь возвращается List вместо массива)
+        System.out.println("Результаты поиска для запроса Чай ");
+        Map<String, Searchable> results = searchEngine.search("Чай");
+        for (Searchable item : results.values()) {
+            System.out.println(item.getStringRepresentation());
+        }
+
+        // 2. Печать результатов
+        if (results.isEmpty()) {
+            System.out.println("Ничего не найдено");
+        } else {
+            for (Searchable result : results.values()) {
+                System.out.println(result.getSearchTerm() + " [" + result.getTypeContent() + "]");
+            }
+        }
+
+        // 3. Демонстрация поиска лучшего совпадения
+        System.out.println("\nДемонстрация поиска лучшего совпадения:");
+
+        // Если объект существует
+        try {
+            Searchable bestMatch = searchEngine.findBestMatch("Чай");
+            System.out.println("Лучшее совпадение для Чай ");
+            System.out.println(bestMatch.getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println(e.getMessage());
+        }
+
+        // если объекта не существует
+        try {
+            System.out.println("\nПоиск несуществующего товара 'Смартфон':");
+            Searchable noMatch = searchEngine.findBestMatch("Смартфон");
+            System.out.println(noMatch.getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
+
+        System.out.println("Тестирование удаления продукта");
+
+        // 1. Удалить существующий продукт из корзины (например, Чай)
+        System.out.println("Удаление чая:");
+        String productToRemove = "Чай";
+        System.out.println("Удаляем из корзины: " + productToRemove);
+        List<Product> removedList = basket.removedProductByName(productToRemove);
+
+        // 2. Вывести удаленные продукты на экран
+        if (!removedList.isEmpty()) {
+            System.out.println("Удаленные продукты:");
+            for (Product p : removedList) {
+                System.out.println(p);
+            }
+        }
+
+        // 3. Вывести содержимое корзины
+        System.out.println("\nСодержимое корзины после удаления:");
+        basket.printBasket();
+
+        // 4. Удалить несуществующий продукт (например, "Шоколад")
+        String missingProduct = "Шоколад";
+        System.out.println("\nУдаляем несуществующий продукт: " + missingProduct);
+        List<Product> removedEmptyList = basket.removedProductByName(missingProduct);
+
+        // 5. Проверить, что список удаленных продуктов пустой
+        if (removedEmptyList.isEmpty()) {
+            System.out.println("Список пуст");
+        }
+
+        // 6. Вывести содержимое корзины на экран
+        System.out.println("\nИтоговое содержимое корзины:");
+        basket.printBasket();
     }
 }
