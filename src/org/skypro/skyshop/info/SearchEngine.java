@@ -1,28 +1,31 @@
 package org.skypro.skyshop.info;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
+import java.util.*;
 
 public class SearchEngine {
-    // Используем List вместо массива для хранения Searchable объектов
-    private final List<Searchable> searchables;
+    //заменяем List на Set
+    private final Set<Searchable> searchables;
 
-    // Конструктор теперь может игнорировать размер или использовать его как начальную емкость
     public SearchEngine(int initialCapacity) {
-        this.searchables = new ArrayList<>(initialCapacity);
+
+        this.searchables = new HashSet<>(initialCapacity);
     }
 
-    // Метод поиска: возвращает отсортированную мап
-    public Map<String, Searchable> search(String query) {
-        // TreeMap автоматически сортирует элементы по ключу (в нашем случае по имени алфавиту)
-        Map<String, Searchable> results = new TreeMap<>();
+    public Set<Searchable> search(String query) {
+        Comparator<Searchable> searchableComparator = (o1, o2) -> {
+            int lengthCompare = Integer.compare(o2.getName().length(), o1.getName().length());
+            if (lengthCompare != 0) {
+                return lengthCompare;
+            }
+
+            return o1.getName().compareTo(o2.getName());
+        };
+
+        Set<Searchable> results = new TreeSet<>(searchableComparator);
 
         for (Searchable item : searchables) {
             if (item.getSearchTerm().contains(query)) {
-                // Ключ — имя (getName), значение — сам объект
-                results.put(item.getName(), item);
+                results.add(item);
             }
         }
         return results;

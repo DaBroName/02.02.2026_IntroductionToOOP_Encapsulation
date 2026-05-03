@@ -12,6 +12,7 @@ import org.skypro.skyshop.product.SimpleProduct;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class App {
     public static void main(String[] args) {
@@ -130,8 +131,8 @@ public class App {
 
         // 1. Выполняем поиск (теперь возвращается List вместо массива)
         System.out.println("Результаты поиска для запроса Чай ");
-        Map<String, Searchable> results = searchEngine.search("Чай");
-        for (Searchable item : results.values()) {
+        Set<Searchable> results = searchEngine.search("Чай");
+        for (Searchable item : results) {
             System.out.println(item.getStringRepresentation());
         }
 
@@ -139,7 +140,7 @@ public class App {
         if (results.isEmpty()) {
             System.out.println("Ничего не найдено");
         } else {
-            for (Searchable result : results.values()) {
+            for (Searchable result : results) {
                 System.out.println(result.getSearchTerm() + " [" + result.getTypeContent() + "]");
             }
         }
