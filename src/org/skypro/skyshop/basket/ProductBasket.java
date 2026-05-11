@@ -1,6 +1,7 @@
 package org.skypro.skyshop.basket;
 
 import org.skypro.skyshop.product.Product;
+
 import java.util.*;
 
 public class ProductBasket {
@@ -9,21 +10,15 @@ public class ProductBasket {
 
     // Добавление продукта
     public void addProductToBasket(Product product) {
-        String name = product.getProductName();
-        // Если такого имени еще нет, создаем новый список, иначе добавляем в существующий
-        products.computeIfAbsent(name, k -> new ArrayList<>()).add(product);
+        products.computeIfAbsent(product.getProductName(), k -> new ArrayList<>()).add(product);
     }
 
     // Получение общей стоимости корзины
     public int getTotalCost() {
-        int total = 0;
-        // Перебираем все списки в значениях Map, а затем продукты в них
-        for (List<Product> productList : products.values()) {
-            for (Product product : productList) {
-                total += product.getPrice();
-            }
-        }
-        return total;
+        return products.values().stream()
+                .flatMap(Collection::stream)
+                .mapToInt(Product::getPrice)
+                .sum();
     }
 
     // Метод печати содержимого корзины
@@ -33,18 +28,18 @@ public class ProductBasket {
             return;
         }
 
-        int specialCount = 0;
-        // Вложенный цикл для обхода всех продуктов во всех списках
-        for (List<Product> productList : products.values()) {
-            for (Product product : productList) {
-                System.out.println(product.toString());
-                if (product.isSpecial()) {
-                    specialCount++;
-                }
-            }
-        }
-        System.out.println("Итого: " + getTotalCost());
-        System.out.println("Специальных товаров: " + specialCount);
+        // Печатаем все товары в корзине, используя forEach
+        products.values().stream()
+                .flatMap(Collection::stream)
+                .forEach(product -> System.out.println(product));
+
+        // Считаем количество специальных продуктов
+        long specialCount = products.values().stream()
+                .flatMap(Collection::stream)
+                .filter(Product::isSpecial)
+                .count();
+
+        System.out.println("Количество специальных товаров: " + specialCount);
     }
 
     // Проверка наличия продукта по имени

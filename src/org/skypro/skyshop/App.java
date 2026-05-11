@@ -11,7 +11,6 @@ import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 public class App {
@@ -26,14 +25,15 @@ public class App {
             System.out.println("Ошибка, Имя: " + e.getMessage());
         }
 
-        // 2. Проверка на отрицательную цену в классе SimpleProduct
+        // Проверка на отрицательную цену в классе SimpleProduct
         try {
             Product errorPrice = new SimpleProduct("Телефон", -500);
         } catch (IllegalArgumentException e) {
             System.out.println("Ошибка, Цена: " + e.getMessage());
         }
 
-        // 3. Проверка на некорректную скидку в классе DiscountedProduct
+        // Проверка на некорректную скидку в классе DiscountedProduct
+        // Скидка не может превышать стоимость товара или быть отрицательной
         try {
             Product errorDiscount = new DiscountedProduct("Кофе", 990, 150);
         } catch (IllegalArgumentException e) {
@@ -45,7 +45,12 @@ public class App {
         // Создаем корзину
         ProductBasket basket = new ProductBasket();
 
-        // 1. Добавление продукта в корзину
+        // Добавление продукта в корзину
+        /*
+        SimpleProduct - обычный товар
+        DiscountedProduct - товар со скидкой
+        FixPriceProduct - товар с фиксированной ценой
+         */
         Product coffee = new SimpleProduct("Кофе", 990); // Обычный товар
         Product tea = new SimpleProduct("Чай", 470); // Обычный товар
         Product bread = new SimpleProduct("Хлеб", 100); // Обычный товар
@@ -54,7 +59,7 @@ public class App {
         Product milk = new FixPriceProduct("Молоко"); // Товар с фиксированной ценой. 500
         // Product cucumbers = new SimpleProduct("Огурцы", 220);
 
-        // 2. Добавление продукта в заполненную корзину, в которой нет свободного места
+        // Добавление продукта
         basket.addProductToBasket(water);
         basket.addProductToBasket(bread);
         basket.addProductToBasket(tea);
@@ -62,15 +67,15 @@ public class App {
         basket.addProductToBasket(milk);
         basket.addProductToBasket(beer);
 
-        // 3. Печать содержимого корзины с несколькими товарами
+        // Печать содержимого корзины
         System.out.println("Содержимое корзины:");
         basket.printBasket();
 
-        // 4. Получение стоимости корзины с несколькими товарами
+        // Получение стоимости корзины
         System.out.println("Стоимость корзины с несколькими товарами");
         basket.getTotalCost();
 
-        // 5. Поиск товара, который есть в корзине
+        // Проверка наличия товара по имени
         System.out.println("Поиск воды в корзине");
         String searchIsFoundProduct = "Вода";
         boolean isFound = basket.containsProduct(searchIsFoundProduct);
@@ -80,7 +85,7 @@ public class App {
             System.out.println("Данного товара в корзине нет");
         }
 
-        // 6. Поиск товара, которого нет в корзине
+        // Проверка наличия товара по имени, которого нет в корзине
         System.out.println("Поиск огурцов в корзине");
         String searchIsNoFoundProduct = "Огурцы";
         boolean isNoFound = basket.containsProduct(searchIsNoFoundProduct);
@@ -90,19 +95,19 @@ public class App {
             System.out.println("Данного товар в корзине нет");
         }
 
-        // 7. Очистка корзины
+        // Очистка корзины
         System.out.println("Очистка корзины");
         basket.clearBasket();
 
-        // 8. Печать содержимого пустой корзины
+        // Печать содержимого пустой корзины
         System.out.println("Содержимое пустой корзины");
         basket.printBasket();
 
-        // 9. Получение стоимости пустой корзины
+        // Получение стоимости пустой корзины
         System.out.println("Стоимость пустой корзины");
         basket.getTotalCost();
 
-        // 10. Поиск товара по имени в пустой корзине
+        // Поиск товара по имени в пустой корзине
         System.out.println("Поиск товара по имени в пустой корзине");
         String searchTitle = "Сыр"; // ищем несуществующий товар
         boolean isFound2 = basket.containsProduct(searchTitle);
@@ -112,6 +117,7 @@ public class App {
             System.out.println("Такой товар в корзине");
         }
 
+        // Поиск товаров и статей
         // Создаем поисковой движок на 5 элементов
         SearchEngine searchEngine = new SearchEngine(5);
 
@@ -119,7 +125,7 @@ public class App {
         Article fruitInfo = new Article("О фруктах", "Яблоко и банан очень полезны.");
         Article dairyInfo = new Article("О молоке", "Иногда пучит");
 
-        // Добавляем в движок поиска
+        // Добавляем товары в движок поиска
         searchEngine.add(coffee);
         searchEngine.add(tea);
         searchEngine.add(bread);
@@ -129,14 +135,14 @@ public class App {
         searchEngine.add(fruitInfo);
         searchEngine.add(dairyInfo);
 
-        // 1. Выполняем поиск (теперь возвращается List вместо массива)
+        // Поиск по ключевому слову
         System.out.println("Результаты поиска для запроса Чай ");
         Set<Searchable> results = searchEngine.search("Чай");
         for (Searchable item : results) {
             System.out.println(item.getStringRepresentation());
         }
 
-        // 2. Печать результатов
+        // Печать результатов
         if (results.isEmpty()) {
             System.out.println("Ничего не найдено");
         } else {
@@ -145,7 +151,9 @@ public class App {
             }
         }
 
-        // 3. Демонстрация поиска лучшего совпадения
+        // Поиск лучшего совпадения
+        // Возвращает наиболее релевантный объект или выбрасывает исключение
+
         System.out.println("\nДемонстрация поиска лучшего совпадения:");
 
         // Если объект существует
@@ -168,13 +176,13 @@ public class App {
 
         System.out.println("Тестирование удаления продукта");
 
-        // 1. Удалить существующий продукт из корзины (например, Чай)
+        // Удалить существующий продукт из корзины (например, Чай)
         System.out.println("Удаление чая:");
         String productToRemove = "Чай";
         System.out.println("Удаляем из корзины: " + productToRemove);
         List<Product> removedList = basket.removedProductByName(productToRemove);
 
-        // 2. Вывести удаленные продукты на экран
+        // Вывести удаленные продукты на экран
         if (!removedList.isEmpty()) {
             System.out.println("Удаленные продукты:");
             for (Product p : removedList) {
@@ -182,21 +190,21 @@ public class App {
             }
         }
 
-        // 3. Вывести содержимое корзины
+        // Вывести содержимое корзины
         System.out.println("\nСодержимое корзины после удаления:");
         basket.printBasket();
 
-        // 4. Удалить несуществующий продукт (например, "Шоколад")
+        // Удалить несуществующий продукт (например, "Шоколад")
         String missingProduct = "Шоколад";
         System.out.println("\nУдаляем несуществующий продукт: " + missingProduct);
         List<Product> removedEmptyList = basket.removedProductByName(missingProduct);
 
-        // 5. Проверить, что список удаленных продуктов пустой
+        // Проверить, что список удаленных продуктов пустой
         if (removedEmptyList.isEmpty()) {
             System.out.println("Список пуст");
         }
 
-        // 6. Вывести содержимое корзины на экран
+        // Вывести содержимое корзины на экран
         System.out.println("\nИтоговое содержимое корзины:");
         basket.printBasket();
     }

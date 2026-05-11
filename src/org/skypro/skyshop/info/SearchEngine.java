@@ -1,9 +1,9 @@
 package org.skypro.skyshop.info;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class SearchEngine {
-    //заменяем List на Set
     private final Set<Searchable> searchables;
 
     public SearchEngine(int initialCapacity) {
@@ -21,14 +21,9 @@ public class SearchEngine {
             return o1.getName().compareTo(o2.getName());
         };
 
-        Set<Searchable> results = new TreeSet<>(searchableComparator);
-
-        for (Searchable item : searchables) {
-            if (item.getSearchTerm().contains(query)) {
-                results.add(item);
-            }
-        }
-        return results;
+        return searchables.stream()
+                .filter(item -> item.getSearchTerm().contains(query))
+                .collect(Collectors.toCollection(() -> new TreeSet<>(searchableComparator)));
     }
 
     // Добавление объекта в список

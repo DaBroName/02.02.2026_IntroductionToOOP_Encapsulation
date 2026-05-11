@@ -13,6 +13,12 @@ public class SimpleProduct extends Product {
         this.productPrice = productPrice;
     }
 
+    // Класс предоставляет реализацию для методов, объявленных в родительском классе
+    /*
+    getPrice(): возвращает сохранённую цену товара
+    isSpecial(): возвращает false, так как «простые» товары не имеют специальных признаков
+     */
+
     @Override
     public int getPrice() {
         return productPrice;
@@ -20,7 +26,7 @@ public class SimpleProduct extends Product {
 
     @Override
     public boolean isSpecial() {
-        return false; // не относится к данному классу
+        return false;
     }
 
     @Override
