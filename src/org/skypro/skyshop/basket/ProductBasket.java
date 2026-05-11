@@ -2,68 +2,61 @@ package org.skypro.skyshop.basket;
 
 import org.skypro.skyshop.product.Product;
 
-public class ProductBasket {
-    /*
-   Класс содержит в себе одну корзину с продуктами, которые купил один пользователь
-    */
-    // Массив для хранения товаров
-    private final Product[] products = new Product[5];
-    // счетчик для заполнения корзины
-    private int count = 0;
+import java.util.*;
 
-    // Добавление продукта в корзину. Метод принимает объект типа Product и сохр.в массив
+public class ProductBasket {
+    // Ключ — имя товара, значение — список товаров с этим именем
+    private final Map<String, List<Product>> products = new HashMap<>();
+
+    // Добавление продукта
     public void addProductToBasket(Product product) {
-        if (count < products.length) {
-            products[count] = product;
-            count++;
-        } else {
-            System.out.println("Корзина переполнена.");
-        }
+        products.computeIfAbsent(product.getProductName(), k -> new ArrayList<>()).add(product);
     }
 
     // Получение общей стоимости корзины
     public int getTotalCost() {
-        int total = 0;
-        for (int i = 0; i < count; i++) {
-            total += products[i].getPrice();
-        }
-        return total;
+        return products.values().stream()
+                .flatMap(Collection::stream)
+                .mapToInt(Product::getPrice)
+                .sum();
     }
 
-    // Метод, который печатает содержимое корзины
+    // Метод печати содержимого корзины
     public void printBasket() {
-        if (count == 0) {
-            System.out.println("корзина пустая");
+        if (products.isEmpty()) {
+            System.out.println("корзина пуста");
             return;
         }
 
-        int specialCount = 0;
-        for (int i = 0; i < count; i++) {
-            System.out.println(products[i].toString());
-            if (products[i].isSpecial()) {
-                specialCount++;
-            }
-        }
+        // Печатаем все товары в корзине, используя forEach
+        products.values().stream()
+                .flatMap(Collection::stream)
+                .forEach(product -> System.out.println(product));
 
-        System.out.println("Итого: " + getTotalCost()); // Используем готовый метод
-        System.out.println("Специальных товаров: " + specialCount);
+        // Считаем количество специальных продуктов
+        long specialCount = products.values().stream()
+                .flatMap(Collection::stream)
+                .filter(Product::isSpecial)
+                .count();
+
+        System.out.println("Количество специальных товаров: " + specialCount);
     }
 
-    // Метод, проверяющий продукт в корзине по имени
+    // Проверка наличия продукта по имени
     public boolean containsProduct(String title) {
-        for (int i = 0; i < count; i++) {
-            if (products[i].getProductName().equals(title)) {
-                return true;
-            }
-        }
-        return false;
+        return products.containsKey(title);
     }
 
-    // Метод очистки корзины
+    // Очистка корзины
     public void clearBasket() {
-        for (int i = 0; i < count; i++) {
-            products[i] = null; // Удаляем ссылку на объект
-        }
-        count = 0; // Сбрасываем счетчик в начало
+        products.clear();
+    }
+
+    // Удаление продукта по имени
+    public List<Product> removedProductByName(String name) {
+        List<Product> removedList = products.remove(name);
+
+        // Если по этому ключу ничего не было, возвращаем пустой список
+        return (removedList != null) ? removedList : new ArrayList<>();
     }
 }

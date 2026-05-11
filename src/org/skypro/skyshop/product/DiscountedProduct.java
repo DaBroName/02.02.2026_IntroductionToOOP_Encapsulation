@@ -6,10 +6,20 @@ public class DiscountedProduct extends Product {
 
     public DiscountedProduct(String productName, int basePrice, int discount) {
         super(productName);
+        if (basePrice <= 0) {
+            throw new IllegalArgumentException("Базовая цена должна быть строго больше 0. Передано: " + basePrice);
+        }
+
+        if (discount < 0 || discount > 100) {
+            throw new IllegalArgumentException("Процент скидки должен быть в диапазоне от 0 до 100 включительно. " +
+                    "Передано: " + discount);
+        }
+
         this.basePrice = basePrice;
         this.discount = discount;
     }
 
+    // Расчет итоговой цены
     @Override
     public int getPrice() {
         // итоговая цена = базовая цена - процент скидки
@@ -18,11 +28,11 @@ public class DiscountedProduct extends Product {
 
     @Override
     public boolean isSpecial() {
-        return true; // относится к данному классу
+        return true;
     }
 
     @Override
     public String toString() {
-    return getProductName() + " со скидкой: " + getPrice() + " (скидка " + discount + "%)";
+        return getProductName() + " со скидкой: " + getPrice() + " (скидка " + discount + "%)";
     }
 }
